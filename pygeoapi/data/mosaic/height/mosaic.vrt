@@ -1,0 +1,63 @@
+<VRTDataset rasterXSize="1920" rasterYSize="960">
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["ETRS89 / UTM zone 33N",GEOGCS["ETRS89",DATUM["European_Terrestrial_Reference_System_1989",SPHEROID["GRS 1980",6378137,298.257222101,AUTHORITY["EPSG","7019"]],AUTHORITY["EPSG","6258"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4258"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",15],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","25833"]]</SRS>
+  <GeoTransform>  8.3920000000000000e+05,  1.0000000000000000e+01,  0.0000000000000000e+00,  7.6752000000000000e+06,  0.0000000000000000e+00, -1.0000000000000000e+01</GeoTransform>
+  <VRTRasterBand dataType="Float32" band="1">
+    <Metadata>
+      <MDI key="STATISTICS_MAXIMUM">636.90698242188</MDI>
+      <MDI key="STATISTICS_MEAN">494.43449366111</MDI>
+      <MDI key="STATISTICS_MINIMUM">406.00933837891</MDI>
+      <MDI key="STATISTICS_STDDEV">43.13528606199</MDI>
+      <MDI key="STATISTICS_VALID_PERCENT">71.65</MDI>
+    </Metadata>
+    <Description>z_m</Description>
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">N10_553_347.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="640" RasterYSize="480" DataType="Float32" BlockXSize="160" BlockYSize="160" />
+      <SrcRect xOff="0" yOff="0" xSize="640" ySize="480" />
+      <DstRect xOff="0" yOff="480" xSize="640" ySize="480" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">N10_553_348.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="640" RasterYSize="480" DataType="Float32" BlockXSize="160" BlockYSize="160" />
+      <SrcRect xOff="0" yOff="0" xSize="640" ySize="480" />
+      <DstRect xOff="0" yOff="0" xSize="640" ySize="480" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">N10_554_347.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="640" RasterYSize="480" DataType="Float32" BlockXSize="160" BlockYSize="160" />
+      <SrcRect xOff="0" yOff="0" xSize="640" ySize="480" />
+      <DstRect xOff="640" yOff="480" xSize="640" ySize="480" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">N10_554_348.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="640" RasterYSize="480" DataType="Float32" BlockXSize="160" BlockYSize="160" />
+      <SrcRect xOff="0" yOff="0" xSize="640" ySize="480" />
+      <DstRect xOff="640" yOff="0" xSize="640" ySize="480" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">N10_555_347.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="640" RasterYSize="480" DataType="Float32" BlockXSize="160" BlockYSize="160" />
+      <SrcRect xOff="0" yOff="0" xSize="640" ySize="480" />
+      <DstRect xOff="1280" yOff="480" xSize="640" ySize="480" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">N10_555_348.tif</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="640" RasterYSize="480" DataType="Float32" BlockXSize="160" BlockYSize="160" />
+      <SrcRect xOff="0" yOff="0" xSize="640" ySize="480" />
+      <DstRect xOff="1280" yOff="0" xSize="640" ySize="480" />
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+</VRTDataset>

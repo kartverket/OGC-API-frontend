@@ -1,0 +1,40 @@
+<VRTDataset rasterXSize="1920" rasterYSize="960">
+  <SRS>EPSG:25833</SRS>
+  <GeoTransform>839200, 10.0, 0, 7675200, 0, -10.0</GeoTransform>
+  <VRTRasterBand dataType="Float32" band="1">
+    <Description>z_m</Description>
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">height/mosaic.vrt</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="1920" RasterYSize="960" DataType="Float32"/>
+      <SrcRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <DstRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Int16" band="2">
+    <Description>slope_deg</Description>
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">slope_aspect/mosaic.vrt</SourceFilename>
+      <SourceBand>1</SourceBand>
+      <SourceProperties RasterXSize="1920" RasterYSize="960" DataType="Int16"/>
+      <SrcRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <DstRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+  <VRTRasterBand dataType="Int16" band="3">
+    <Description>aspect_deg</Description>
+    <NoDataValue>-9999</NoDataValue>
+    <ComplexSource>
+      <SourceFilename relativeToVRT="1">slope_aspect/mosaic.vrt</SourceFilename>
+      <SourceBand>2</SourceBand>
+      <SourceProperties RasterXSize="1920" RasterYSize="960" DataType="Int16"/>
+      <SrcRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <DstRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <NODATA>-9999</NODATA>
+    </ComplexSource>
+  </VRTRasterBand>
+</VRTDataset>

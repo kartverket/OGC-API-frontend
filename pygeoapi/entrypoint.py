@@ -444,3 +444,76 @@ def add_styles_link_to_collection(response):
 
     response.set_data(json_mod.dumps(payload))
     return response
+
+
+# pygeoapi has no coverage rangetype resource. GDAL's OGCAPI driver (and so QGIS)
+# needs one to learn the band count, otherwise it assumes a single band.
+from pygeoapi.plugin import load_plugin
+from rasterio_scaled import build_range_type
+
+_SCALED_COVERAGE_PROVIDER = 'rasterio_scaled.ScaledRasterioProvider'
+_RANGETYPE_REL = 'http://www.opengis.net/def/rel/ogc/1.0/coverage-rangetype'
+
+
+def scaled_coverage_provider_def(collection_id):
+    collection = collection_config(collection_id)
+    if collection is None:
+        return None
+
+    for provider in collection.get('providers', []):
+        if provider.get('type') == 'coverage' and provider.get('name') == _SCALED_COVERAGE_PROVIDER:
+            return provider
+
+    return None
+
+
+@app.get('/collections/<collection_id>/coverage/rangetype')
+def get_coverage_rangetype(collection_id):
+    provider_def = scaled_coverage_provider_def(collection_id)
+    if provider_def is None:
+        return jsonify(
+            {
+                'code': 'NotFound',
+                'description': f'No coverage range type for collection: {collection_id}',
+            }
+        ), 404
+
+    return jsonify(build_range_type(load_plugin('provider', provider_def)))
+
+
+@app.after_request
+def add_rangetype_link_to_collection(response):
+    if request.method != 'GET':
+        return response
+
+    match = _COLLECTION_PATTERN.match(request.path)
+    if match is None:
+        return response
+
+    media_type = (response.content_type or '').partition(';')[0].strip().lower()
+    if media_type != 'application/json' or response.status_code != 200:
+        return response
+
+    collection_id = match.group(1)
+    if scaled_coverage_provider_def(collection_id) is None:
+        return response
+
+    try:
+        payload = json_mod.loads(response.get_data(as_text=True))
+    except (ValueError, TypeError):
+        return response
+
+    links = payload.setdefault('links', [])
+    if not any(link.get('rel') == _RANGETYPE_REL for link in links):
+        base_url = api_.config['server']['url'].rstrip('/')
+        links.append(
+            {
+                'rel': _RANGETYPE_REL,
+                'type': 'application/json',
+                'title': 'Coverage range type',
+                'href': f'{base_url}/collections/{collection_id}/coverage/rangetype',
+            }
+        )
+
+    response.set_data(json_mod.dumps(payload))
+    return response
