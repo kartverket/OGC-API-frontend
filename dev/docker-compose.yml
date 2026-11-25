@@ -24,7 +24,7 @@ services:
       # Mount source files for live editing during development
       - ../pygeoapi/pygeoapi-config.yml:/pygeoapi/pygeoapi-config.yml
       - ../pygeoapi/processes:/pygeoapi/processes
-      - ../pygeoapi/rasterio_scaled.py:/pygeoapi/rasterio_scaled.py
+      - ../pygeoapi/stac:/pygeoapi/stac
       - ../pygeoapi/templates:/pygeoapi/custom_templates
       - ../pygeoapi/mapserver/fonts.txt:/pygeoapi/fonts.txt
       - ../pygeoapi/mapserver/styles:/pygeoapi/styles
@@ -47,6 +47,27 @@ services:
         condition: service_healthy
       martin:
         condition: service_started
+    networks:
+      - pygeoapi-network
+
+  stac-data:
+    image: nginx:alpine
+    ports:
+      - "8081:80"
+    volumes:
+      - ./stac-data.nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ../pygeoapi/data:/data:ro
+    networks:
+      - pygeoapi-network
+
+  titiler:
+    image: ghcr.io/developmentseed/titiler:latest
+    ports:
+      - "8000:80"
+    volumes:
+      - ../pygeoapi/data:/data:ro
+    environment:
+      - TITILER_API_CORS_ORIGINS=*
     networks:
       - pygeoapi-network
 

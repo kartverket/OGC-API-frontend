@@ -64,7 +64,6 @@ RUN cp /venv/lib/python3.12/site-packages/certifi/cacert.pem /usr/lib/python3/di
 COPY distinct_values.py /pygeoapi/distinct_values.py
 COPY modify_openapi.py /pygeoapi/modify_openapi.py
 COPY schema_provider.py /pygeoapi/schema_provider.py
-COPY rasterio_scaled.py /pygeoapi/rasterio_scaled.py
 COPY formatter_jsonfg.py /pygeoapi/formatter_jsonfg.py
 
 # Custom entrypoint and gunicorn config

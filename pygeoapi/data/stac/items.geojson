@@ -1,0 +1,2705 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_551_343",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.08424767868799,
+        68.72813874089516,
+        23.256613083386142,
+        68.77835338826104
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.08424767868799,
+              68.72813874089516
+            ],
+            [
+              23.256613083386142,
+              68.72813874089516
+            ],
+            [
+              23.256613083386142,
+              68.77835338826104
+            ],
+            [
+              23.08424767868799,
+              68.77835338826104
+            ],
+            [
+              23.08424767868799,
+              68.72813874089516
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_551_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_551_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_551_344",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.099822103867783,
+        68.77074220359096,
+        23.27254610889149,
+        68.82097167254399
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.099822103867783,
+              68.77074220359096
+            ],
+            [
+              23.27254610889149,
+              68.77074220359096
+            ],
+            [
+              23.27254610889149,
+              68.82097167254399
+            ],
+            [
+              23.099822103867783,
+              68.82097167254399
+            ],
+            [
+              23.099822103867783,
+              68.77074220359096
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_551_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_551_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_551_345",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.11546077597909,
+        68.8133437348882,
+        23.28854493455233,
+        68.86358807914932
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.11546077597909,
+              68.8133437348882
+            ],
+            [
+              23.28854493455233,
+              68.8133437348882
+            ],
+            [
+              23.28854493455233,
+              68.86358807914932
+            ],
+            [
+              23.11546077597909,
+              68.86358807914932
+            ],
+            [
+              23.11546077597909,
+              68.8133437348882
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_551_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_551_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_551_346",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.13116408017148,
+        68.85594332478566,
+        23.304609955201983,
+        68.90620259837203
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.13116408017148,
+              68.85594332478566
+            ],
+            [
+              23.304609955201983,
+              68.85594332478566
+            ],
+            [
+              23.304609955201983,
+              68.90620259837203
+            ],
+            [
+              23.13116408017148,
+              68.90620259837203
+            ],
+            [
+              23.13116408017148,
+              68.85594332478566
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_551_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_551_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_551_347",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.146932404665137,
+        68.89854096319935,
+        23.320741568823628,
+        68.94881522042655
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.146932404665137,
+              68.89854096319935
+            ],
+            [
+              23.320741568823628,
+              68.89854096319935
+            ],
+            [
+              23.320741568823628,
+              68.94881522042655
+            ],
+            [
+              23.146932404665137,
+              68.94881522042655
+            ],
+            [
+              23.146932404665137,
+              68.89854096319935
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_551_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_551_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            826400.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_552_343",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.24074546632193,
+        68.72040010225928,
+        23.41328778250231,
+        68.77074220359096
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.24074546632193,
+              68.72040010225928
+            ],
+            [
+              23.41328778250231,
+              68.72040010225928
+            ],
+            [
+              23.41328778250231,
+              68.77074220359096
+            ],
+            [
+              23.24074546632193,
+              68.77074220359096
+            ],
+            [
+              23.24074546632193,
+              68.72040010225928
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_552_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_552_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_552_344",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.256613083386142,
+        68.76298657028049,
+        23.42951446503318,
+        68.8133437348882
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.256613083386142,
+              68.76298657028049
+            ],
+            [
+              23.42951446503318,
+              68.76298657028049
+            ],
+            [
+              23.42951446503318,
+              68.8133437348882
+            ],
+            [
+              23.256613083386142,
+              68.8133437348882
+            ],
+            [
+              23.256613083386142,
+              68.76298657028049
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_552_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_552_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_552_345",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.27254610889149,
+        68.80557104247688,
+        23.44580811024926,
+        68.85594332478566
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.27254610889149,
+              68.80557104247688
+            ],
+            [
+              23.44580811024926,
+              68.80557104247688
+            ],
+            [
+              23.44580811024926,
+              68.85594332478566
+            ],
+            [
+              23.27254610889149,
+              68.85594332478566
+            ],
+            [
+              23.27254610889149,
+              68.80557104247688
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_552_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_552_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_552_346",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.28854493455233,
+        68.84815350846546,
+        23.462169119542114,
+        68.89854096319935
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.28854493455233,
+              68.84815350846546
+            ],
+            [
+              23.462169119542114,
+              68.84815350846546
+            ],
+            [
+              23.462169119542114,
+              68.89854096319935
+            ],
+            [
+              23.28854493455233,
+              68.89854096319935
+            ],
+            [
+              23.28854493455233,
+              68.84815350846546
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_552_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_552_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_552_347",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.304609955201983,
+        68.89073395777753,
+        23.4785978975013,
+        68.94113663996188
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.304609955201983,
+              68.89073395777753
+            ],
+            [
+              23.4785978975013,
+              68.89073395777753
+            ],
+            [
+              23.4785978975013,
+              68.94113663996188
+            ],
+            [
+              23.304609955201983,
+              68.94113663996188
+            ],
+            [
+              23.304609955201983,
+              68.89073395777753
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_552_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_552_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            832800.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_553_343",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.397127664431718,
+        68.71251750787009,
+        23.56984414609058,
+        68.76298657028049
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.397127664431718,
+              68.71251750787009
+            ],
+            [
+              23.56984414609058,
+              68.71251750787009
+            ],
+            [
+              23.56984414609058,
+              68.76298657028049
+            ],
+            [
+              23.397127664431718,
+              68.76298657028049
+            ],
+            [
+              23.397127664431718,
+              68.71251750787009
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_553_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_553_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_553_344",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.41328778250231,
+        68.75508667724219,
+        23.58636377770431,
+        68.80557104247688
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.41328778250231,
+              68.75508667724219
+            ],
+            [
+              23.58636377770431,
+              68.75508667724219
+            ],
+            [
+              23.58636377770431,
+              68.80557104247688
+            ],
+            [
+              23.41328778250231,
+              68.80557104247688
+            ],
+            [
+              23.41328778250231,
+              68.75508667724219
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_553_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_553_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_553_345",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.42951446503318,
+        68.79765378529147,
+        23.602951528903468,
+        68.84815350846546
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.42951446503318,
+              68.79765378529147
+            ],
+            [
+              23.602951528903468,
+              68.79765378529147
+            ],
+            [
+              23.602951528903468,
+              68.84815350846546
+            ],
+            [
+              23.42951446503318,
+              68.84815350846546
+            ],
+            [
+              23.42951446503318,
+              68.79765378529147
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_553_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_553_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_553_346",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.44580811024926,
+        68.84021882124733,
+        23.619607807582266,
+        68.89073395777753
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.44580811024926,
+              68.84021882124733
+            ],
+            [
+              23.619607807582266,
+              68.84021882124733
+            ],
+            [
+              23.619607807582266,
+              68.89073395777753
+            ],
+            [
+              23.44580811024926,
+              68.89073395777753
+            ],
+            [
+              23.44580811024926,
+              68.84021882124733
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_553_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_553_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_553_347",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.462169119542114,
+        68.88278177425059,
+        23.636333024880333,
+        68.93331237985787
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.462169119542114,
+              68.88278177425059
+            ],
+            [
+              23.636333024880333,
+              68.88278177425059
+            ],
+            [
+              23.636333024880333,
+              68.93331237985787
+            ],
+            [
+              23.462169119542114,
+              68.93331237985787
+            ],
+            [
+              23.462169119542114,
+              68.88278177425059
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_553_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_553_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            839200.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_554_343",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.553392229381775,
+        68.70449114880157,
+        23.72628012893525,
+        68.75508667724219
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.553392229381775,
+              68.70449114880157
+            ],
+            [
+              23.72628012893525,
+              68.70449114880157
+            ],
+            [
+              23.72628012893525,
+              68.75508667724219
+            ],
+            [
+              23.553392229381775,
+              68.75508667724219
+            ],
+            [
+              23.553392229381775,
+              68.70449114880157
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_554_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_554_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_554_344",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.56984414609058,
+        68.74704271662749,
+        23.743091990212726,
+        68.79765378529147
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.56984414609058,
+              68.74704271662749
+            ],
+            [
+              23.743091990212726,
+              68.74704271662749
+            ],
+            [
+              23.743091990212726,
+              68.79765378529147
+            ],
+            [
+              23.56984414609058,
+              68.79765378529147
+            ],
+            [
+              23.56984414609058,
+              68.74704271662749
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_554_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_554_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_554_345",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.58636377770431,
+        68.78959215656896,
+        23.759973122262746,
+        68.84021882124733
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.58636377770431,
+              68.78959215656896
+            ],
+            [
+              23.759973122262746,
+              68.78959215656896
+            ],
+            [
+              23.759973122262746,
+              68.84021882124733
+            ],
+            [
+              23.58636377770431,
+              68.84021882124733
+            ],
+            [
+              23.58636377770431,
+              68.78959215656896
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_554_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_554_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_554_346",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.602951528903468,
+        68.83213945746233,
+        23.776923939425785,
+        68.88278177425059
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.602951528903468,
+              68.83213945746233
+            ],
+            [
+              23.776923939425785,
+              68.83213945746233
+            ],
+            [
+              23.776923939425785,
+              68.88278177425059
+            ],
+            [
+              23.602951528903468,
+              68.88278177425059
+            ],
+            [
+              23.602951528903468,
+              68.83213945746233
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_554_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_554_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_554_347",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.619607807582266,
+        68.87468460805214,
+        23.79394485933456,
+        68.92534263335243
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.619607807582266,
+              68.87468460805214
+            ],
+            [
+              23.79394485933456,
+              68.87468460805214
+            ],
+            [
+              23.79394485933456,
+              68.92534263335243
+            ],
+            [
+              23.619607807582266,
+              68.92534263335243
+            ],
+            [
+              23.619607807582266,
+              68.87468460805214
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_554_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_554_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            845600.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_555_343",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.70953712734992,
+        68.69632121933054,
+        23.882593695877947,
+        68.74704271662749
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.70953712734992,
+              68.69632121933054
+            ],
+            [
+              23.882593695877947,
+              68.69632121933054
+            ],
+            [
+              23.882593695877947,
+              68.74704271662749
+            ],
+            [
+              23.70953712734992,
+              68.74704271662749
+            ],
+            [
+              23.70953712734992,
+              68.69632121933054
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_555_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_555_343.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7651200.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_555_344",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.72628012893525,
+        68.738854883807,
+        23.899697056022646,
+        68.78959215656896
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.72628012893525,
+              68.738854883807
+            ],
+            [
+              23.899697056022646,
+              68.738854883807
+            ],
+            [
+              23.899697056022646,
+              68.78959215656896
+            ],
+            [
+              23.72628012893525,
+              68.78959215656896
+            ],
+            [
+              23.72628012893525,
+              68.738854883807
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_555_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_555_344.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7656000.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_555_345",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.743091990212726,
+        68.78138635278238,
+        23.91687083233142,
+        68.83213945746233
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.743091990212726,
+              68.78138635278238
+            ],
+            [
+              23.91687083233142,
+              68.78138635278238
+            ],
+            [
+              23.91687083233142,
+              68.83213945746233
+            ],
+            [
+              23.743091990212726,
+              68.83213945746233
+            ],
+            [
+              23.743091990212726,
+              68.78138635278238
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_555_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_555_345.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7660800.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_555_346",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.759973122262746,
+        68.8239156146943,
+        23.93411544553395,
+        68.87468460805214
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.759973122262746,
+              68.8239156146943
+            ],
+            [
+              23.93411544553395,
+              68.8239156146943
+            ],
+            [
+              23.93411544553395,
+              68.87468460805214
+            ],
+            [
+              23.759973122262746,
+              68.87468460805214
+            ],
+            [
+              23.759973122262746,
+              68.8239156146943
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_555_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_555_346.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7665600.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    },
+    {
+      "type": "Feature",
+      "stac_version": "1.0.0",
+      "stac_extensions": [
+        "https://stac-extensions.github.io/projection/v2.0.0/schema.json",
+        "https://stac-extensions.github.io/raster/v1.1.0/schema.json"
+      ],
+      "id": "N10_555_347",
+      "collection": "terrengdata-hoyde",
+      "bbox": [
+        23.776923939425785,
+        68.86644265788546,
+        23.951431319698266,
+        68.91722759699029
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.776923939425785,
+              68.86644265788546
+            ],
+            [
+              23.951431319698266,
+              68.86644265788546
+            ],
+            [
+              23.951431319698266,
+              68.91722759699029
+            ],
+            [
+              23.776923939425785,
+              68.91722759699029
+            ],
+            [
+              23.776923939425785,
+              68.86644265788546
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "datetime": "2024-01-01T00:00:00Z"
+      },
+      "assets": {
+        "height": {
+          "href": "http://localhost:8081/mosaic/height/N10_555_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "z_m",
+              "data_type": "float32",
+              "nodata": -9999.0
+            }
+          ]
+        },
+        "slope_aspect": {
+          "href": "http://localhost:8081/mosaic/slope_aspect/N10_555_347.tif",
+          "type": "image/tiff; application=geotiff; profile=cloud-optimized",
+          "roles": [
+            "data"
+          ],
+          "proj:code": "EPSG:25833",
+          "proj:shape": [
+            480,
+            640
+          ],
+          "proj:transform": [
+            10.0,
+            0.0,
+            852000.0,
+            0.0,
+            -10.0,
+            7670400.0
+          ],
+          "raster:bands": [
+            {
+              "name": "slope_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            },
+            {
+              "name": "aspect_deg",
+              "data_type": "int16",
+              "nodata": -9999.0
+            }
+          ]
+        }
+      },
+      "links": []
+    }
+  ]
+}

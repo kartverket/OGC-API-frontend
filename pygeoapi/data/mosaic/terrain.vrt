@@ -1,15 +1,15 @@
-<VRTDataset rasterXSize="1920" rasterYSize="960">
-  <SRS>EPSG:25833</SRS>
-  <GeoTransform>839200, 10.0, 0, 7675200, 0, -10.0</GeoTransform>
+<VRTDataset rasterXSize="3200" rasterYSize="2400">
+  <SRS dataAxisToSRSAxisMapping="1,2">PROJCS["ETRS89 / UTM zone 33N",GEOGCS["ETRS89",DATUM["European_Terrestrial_Reference_System_1989",SPHEROID["GRS 1980",6378137,298.257222101,AUTHORITY["EPSG","7019"]],AUTHORITY["EPSG","6258"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4258"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",15],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","25833"]]</SRS>
+  <GeoTransform>  8.2640000000000000e+05,  1.0000000000000000e+01,  0.0000000000000000e+00,  7.6704000000000000e+06,  0.0000000000000000e+00, -1.0000000000000000e+01</GeoTransform>
   <VRTRasterBand dataType="Float32" band="1">
     <Description>z_m</Description>
     <NoDataValue>-9999</NoDataValue>
     <ComplexSource>
       <SourceFilename relativeToVRT="1">height/mosaic.vrt</SourceFilename>
       <SourceBand>1</SourceBand>
-      <SourceProperties RasterXSize="1920" RasterYSize="960" DataType="Float32"/>
-      <SrcRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
-      <DstRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <SourceProperties RasterXSize="3200" RasterYSize="2400" DataType="Float32" BlockXSize="128" BlockYSize="128" />
+      <SrcRect xOff="0" yOff="0" xSize="3200" ySize="2400" />
+      <DstRect xOff="0" yOff="0" xSize="3200" ySize="2400" />
       <NODATA>-9999</NODATA>
     </ComplexSource>
   </VRTRasterBand>
@@ -19,9 +19,9 @@
     <ComplexSource>
       <SourceFilename relativeToVRT="1">slope_aspect/mosaic.vrt</SourceFilename>
       <SourceBand>1</SourceBand>
-      <SourceProperties RasterXSize="1920" RasterYSize="960" DataType="Int16"/>
-      <SrcRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
-      <DstRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <SourceProperties RasterXSize="3200" RasterYSize="2400" DataType="Int16" BlockXSize="128" BlockYSize="128" />
+      <SrcRect xOff="0" yOff="0" xSize="3200" ySize="2400" />
+      <DstRect xOff="0" yOff="0" xSize="3200" ySize="2400" />
       <NODATA>-9999</NODATA>
     </ComplexSource>
   </VRTRasterBand>
@@ -31,9 +31,9 @@
     <ComplexSource>
       <SourceFilename relativeToVRT="1">slope_aspect/mosaic.vrt</SourceFilename>
       <SourceBand>2</SourceBand>
-      <SourceProperties RasterXSize="1920" RasterYSize="960" DataType="Int16"/>
-      <SrcRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
-      <DstRect xOff="0" yOff="0" xSize="1920" ySize="960"/>
+      <SourceProperties RasterXSize="3200" RasterYSize="2400" DataType="Int16" BlockXSize="128" BlockYSize="128" />
+      <SrcRect xOff="0" yOff="0" xSize="3200" ySize="2400" />
+      <DstRect xOff="0" yOff="0" xSize="3200" ySize="2400" />
       <NODATA>-9999</NODATA>
     </ComplexSource>
   </VRTRasterBand>
