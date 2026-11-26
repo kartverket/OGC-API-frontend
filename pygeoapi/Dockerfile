@@ -1,12 +1,19 @@
-FROM geopython/pygeoapi:0.24.0@sha256:a62895f2585ef1fcd1fc97ec35bf13177becc1334a622172a2c5c4d2145b8f0a AS dependencies
+FROM ubuntu:noble AS dependencies
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends python3.12 \
+ && rm -rf /var/lib/apt/lists/*
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /usr/local/bin/uv
 
 COPY pyproject.toml uv.lock /tmp/pygeoapi-dependencies/
 
 WORKDIR /tmp/pygeoapi-dependencies
-RUN uv export --locked --no-emit-project --format requirements-txt > requirements.txt && \
-    uv pip install --python /venv/bin/python3 --no-deps --require-hashes -r requirements.txt
+# System python (not a uv-managed one) so /venv/bin/python resolves in the final stage too.
+# --system-site-packages keeps apt-provided GDAL/MapScript visible, as in the old base image's venv.
+RUN uv venv /venv --python /usr/bin/python3.12 --system-site-packages \
+ && uv export --locked --no-emit-project --format requirements-txt > requirements.txt \
+ && uv pip install --python /venv/bin/python3 --no-deps --require-hashes -r requirements.txt
 
 # --- Dependency CVE/CA fixes (TEMPORARY: revisit on new pygeoapi version, e.g. 0.24.1+) ---
 #   fsspec     - uninstalled entirely: CVE-2026-104851, no patched release yet.
@@ -15,13 +22,9 @@ RUN uv export --locked --no-emit-project --format requirements-txt > requirement
 #                requirements-docker.txt (botocore>1.42) still ships eMudhra's distrusted
 #                "emSign ECC Root CA - G3" / "AAA Certificate Services" roots.
 #   filelock   - upgraded: CVE-2026-112940, fixed in filelock 4.x.
-#   pip/setuptools/wheel - uninstalled entirely: pip is a build-time tool only and the running
-#                image never invokes it, so rather than patching it in place (CVE-2026-8643,
-#                same eMudhra roots in its vendored certifi) we strip it from /venv so it can't
-#                be flagged at all.
-RUN /venv/bin/python -m pip uninstall -y fsspec \
- && /venv/bin/python -m pip install --upgrade "aiohttp>=3.14.4" "botocore>=1.43.121" "filelock>=4.2.6" \
- && /venv/bin/python -m pip uninstall -y pip setuptools wheel
+#   pip/setuptools/wheel - not installed: /venv is created by uv, which doesn't seed them.
+RUN uv pip uninstall --python /venv/bin/python3 fsspec \
+ && uv pip install --python /venv/bin/python3 --upgrade "aiohttp>=3.14.4" "botocore>=1.43.121" "filelock>=4.2.6"
 
 FROM geopython/pygeoapi:0.24.0@sha256:a62895f2585ef1fcd1fc97ec35bf13177becc1334a622172a2c5c4d2145b8f0a
 

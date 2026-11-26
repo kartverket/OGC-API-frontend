@@ -5,12 +5,15 @@ description = "Locked Python dependency overlay for the Kartverket pygeoapi imag
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "certifi",
+  "Flask-Cors",
   "fsspec>=2026.6.0",
   "GeoAlchemy2",
   "geopandas",
+  "gunicorn<24",
   "numpy<2",
   "prometheus-flask-exporter",
   "psycopg2-binary",
+  "pygeoapi==0.24.0",
   "shapely",
   "SQLAlchemy",
 ]
