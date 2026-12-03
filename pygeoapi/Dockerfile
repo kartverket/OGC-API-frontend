@@ -1,8 +1,4 @@
-FROM ubuntu:noble AS dependencies
-
-RUN apt-get update \
- && apt-get install -y --no-install-recommends python3.12 \
- && rm -rf /var/lib/apt/lists/*
+FROM dhi.io/python:3.13-debian13-dev AS dependencies
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /usr/local/bin/uv
 
@@ -11,36 +7,31 @@ COPY pyproject.toml uv.lock /tmp/pygeoapi-dependencies/
 WORKDIR /tmp/pygeoapi-dependencies
 # System python (not a uv-managed one) so /venv/bin/python resolves in the final stage too.
 # --system-site-packages keeps runtime packages from apt visible in the venv.
-RUN uv venv /venv --python /usr/bin/python3.12 --system-site-packages \
+RUN uv venv /venv --python /usr/bin/python3.13 --system-site-packages \
  && uv export --locked --no-emit-project --format requirements-txt > requirements.txt \
  && uv pip install --python /venv/bin/python3 --no-deps --require-hashes -r requirements.txt
 
 RUN uv pip uninstall --python /venv/bin/python3 fsspec
 
-FROM ubuntu:noble
+FROM dhi.io/python:3.13-debian13-dev
 
 ENV TZ=Europe/Oslo \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
 
-# Use the UbuntuGIS packages for the Python GDAL and MapScript bindings.
+# Debian 13 packages the GDAL and MapScript bindings for the image's system Python 3.13.
 RUN apt-get update \
- && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends software-properties-common \
- && add-apt-repository -y ppa:ubuntugis/ubuntugis-unstable \
- && apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
       ca-certificates \
       fonts-dejavu-core \
       passwd \
-      python3.12 \
       python3-gdal \
       python3-gevent \
       python3-mapscript \
       tzdata \
- && apt-get purge -y --auto-remove software-properties-common \
  && rm -rf /var/lib/apt/lists/*
 
-# Ubuntu's CA bundle still contains this distrusted root; disable it in the system trust store.
+# The CA bundle still contains this distrusted root; disable it in the system trust store.
 RUN sed -i 's#^mozilla/emSign_ECC_Root_CA_-_G3.crt#!mozilla/emSign_ECC_Root_CA_-_G3.crt#' /etc/ca-certificates.conf \
  && update-ca-certificates
 
@@ -59,8 +50,8 @@ COPY gunicorn_conf.py /pygeoapi/gunicorn_conf_dnd.py
 # pygeoapi configuration
 COPY pygeoapi-config.yml /pygeoapi/pygeoapi-config.yml
 COPY schemas/ /pygeoapi/schemas/
-COPY resources/definitions/tiles/EPSG3575Quad.json /venv/lib/python3.12/site-packages/pygeoapi/resources/definitions/tiles/EPSG3575Quad.json
-COPY resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json /venv/lib/python3.12/site-packages/pygeoapi/resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json
+COPY resources/definitions/tiles/EPSG3575Quad.json /venv/lib/python3.13/site-packages/pygeoapi/resources/definitions/tiles/EPSG3575Quad.json
+COPY resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json /venv/lib/python3.13/site-packages/pygeoapi/resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json
 COPY resources/definitions/styles/ /pygeoapi/resources/definitions/styles/
 
 # Collection and frontpage preview assets used by frontend via /assets/...
@@ -76,8 +67,8 @@ COPY templates/ /pygeoapi/custom_templates/
 # Disable Swagger UI syntax highlighting, which crashes on large GeoJSON responses.
 # Patches pygeoapi's built-in template; the grep fails the build if the sed no longer matches.
 RUN sed -i "s/deepLinking: true,/deepLinking: true,\n        syntaxHighlight: false,/" \
-      /venv/lib/python3.12/site-packages/pygeoapi/templates/openapi/swagger.html \
- && grep -q "syntaxHighlight: false" /venv/lib/python3.12/site-packages/pygeoapi/templates/openapi/swagger.html
+      /venv/lib/python3.13/site-packages/pygeoapi/templates/openapi/swagger.html \
+ && grep -q "syntaxHighlight: false" /venv/lib/python3.13/site-packages/pygeoapi/templates/openapi/swagger.html
 
 # MapServer config (fonts, styles)
 COPY mapserver/fonts.txt /pygeoapi/fonts.txt
