@@ -1,4 +1,4 @@
-FROM ghcr.io/maplibre/martin:1.16.1
+FROM ghcr.io/maplibre/martin:2.0.0
 COPY martin.yaml /martin.yaml
 COPY styles /styles
 
