@@ -12,8 +12,8 @@
     "format": "biome format --write"
   },
   "dependencies": {
-    "@digdir/designsystemet-css": "^1.24.1",
-    "@digdir/designsystemet-react": "^1.24.1",
+    "@digdir/designsystemet-css": "^1.25.0",
+    "@digdir/designsystemet-react": "^1.25.0",
     "@navikt/aksel-icons": "^8.24.0",
     "@reduxjs/toolkit": "^2.16.0",
     "@turf/bbox": "^7.5.1",
@@ -35,7 +35,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@digdir/designsystemet": "^1.24.1",
+    "@digdir/designsystemet": "^1.25.0",
     "@svgr/webpack": "^8.1.0",
     "@types/node": "^26.6.11",
     "lefthook": "^2.3.1"
