@@ -22,17 +22,8 @@ services:
       - "5001:5000"
     volumes:
       # Mount source files for live editing during development
-      - ../pygeoapi/pygeoapi-config.yml:/pygeoapi/pygeoapi-config.yml
-      - ../pygeoapi/processes:/pygeoapi/processes
-      - ../pygeoapi/templates:/pygeoapi/custom_templates
-      - ../pygeoapi/mapserver/fonts.txt:/pygeoapi/fonts.txt
-      - ../pygeoapi/mapserver/styles:/pygeoapi/styles
-      - ../pygeoapi/schemas:/pygeoapi/schemas
-      - ../pygeoapi/data:/pygeoapi/data
+      - ../pygeoapi/data/norway_wgs84_cog.tif:/pygeoapi/data/norway_wgs84_cog.tif:ro
       - ./volumes/logs:/logs
-      - ../pygeoapi/resources/definitions/tiles/EPSG3575Quad.json:/venv/lib/python3.13/site-packages/pygeoapi/resources/definitions/tiles/EPSG3575Quad.json:ro
-      - ../pygeoapi/resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json:/venv/lib/python3.13/site-packages/pygeoapi/resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json:ro
-      - ../pygeoapi/resources/definitions/styles:/pygeoapi/resources/definitions/styles:ro
     environment:
       - PYGEOAPI_URL=http://localhost:5001/
       - NORGE_EXAMPLE_RASTER_PATH=/pygeoapi/data/norway_wgs84_cog.tif
