@@ -34,11 +34,11 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@digdir/designsystemet": "^1.24.1",
     "@svgr/webpack": "^8.1.0",
     "@types/node": "^26.6.11",
-    "lefthook": "^2.2.4"
+    "lefthook": "^2.3.1"
   },
   "overrides": {
     "postcss": "^8.5.18",
