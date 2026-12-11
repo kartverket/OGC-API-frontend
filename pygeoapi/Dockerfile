@@ -13,27 +13,47 @@ RUN uv venv /venv --python /usr/bin/python3.13 --system-site-packages \
 
 RUN uv pip uninstall --python /venv/bin/python3 fsspec
 
-FROM dhi.io/python:3.13-debian13-dev
+# Disable Swagger UI syntax highlighting, which crashes on large GeoJSON responses.
+# Patches pygeoapi's built-in template; the grep fails the build if the sed no longer matches.
+RUN sed -i "s/deepLinking: true,/deepLinking: true,\n        syntaxHighlight: false,/" \
+      /venv/lib/python3.13/site-packages/pygeoapi/templates/openapi/swagger.html \
+ && grep -q "syntaxHighlight: false" /venv/lib/python3.13/site-packages/pygeoapi/templates/openapi/swagger.html
 
-ENV TZ=Europe/Oslo \
-    LANG=C.UTF-8 \
-    LC_ALL=C.UTF-8
+# The runtime image has no shell or apt, so native packages are installed here and copied over.
+FROM dhi.io/python:3.13-debian13-dev AS runtime-files
 
-# Debian 13 packages the GDAL and MapScript bindings for the image's system Python 3.13.
+ENV USER_ID=150 \
+    USER_NAME=apprunner
+
 RUN apt-get update \
- && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      ca-certificates \
-      fonts-dejavu-core \
-      passwd \
-      python3-gdal \
-      python3-gevent \
-      python3-mapscript \
-      tzdata \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates passwd \
  && rm -rf /var/lib/apt/lists/*
 
 # The CA bundle still contains this distrusted root; disable it in the system trust store.
 RUN sed -i 's#^mozilla/emSign_ECC_Root_CA_-_G3.crt#!mozilla/emSign_ECC_Root_CA_-_G3.crt#' /etc/ca-certificates.conf \
  && update-ca-certificates
+
+RUN groupadd -g ${USER_ID} ${USER_NAME} && \
+    useradd --system --no-create-home -u ${USER_ID} -g ${USER_NAME} ${USER_NAME}
+
+# Debian 13 packages the GDAL and MapScript bindings for the image's system Python 3.13.
+COPY collect-runtime-files.sh /tmp/collect-runtime-files.sh
+RUN sh /tmp/collect-runtime-files.sh /runtime \
+      fonts-dejavu-core \
+      python3-gdal \
+      python3-gevent \
+      python3-mapscript \
+      tzdata
+
+FROM dhi.io/python:3.13-debian13
+
+ENV TZ=Europe/Oslo \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
+
+COPY --from=runtime-files /runtime/ /
+COPY --from=runtime-files /etc/passwd /etc/group /etc/
+COPY --from=runtime-files /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 
 COPY --from=dependencies /venv /venv
 
@@ -64,24 +84,14 @@ COPY processes/ /pygeoapi/processes/
 # Custom templates
 COPY templates/ /pygeoapi/custom_templates/
 
-# Disable Swagger UI syntax highlighting, which crashes on large GeoJSON responses.
-# Patches pygeoapi's built-in template; the grep fails the build if the sed no longer matches.
-RUN sed -i "s/deepLinking: true,/deepLinking: true,\n        syntaxHighlight: false,/" \
-      /venv/lib/python3.13/site-packages/pygeoapi/templates/openapi/swagger.html \
- && grep -q "syntaxHighlight: false" /venv/lib/python3.13/site-packages/pygeoapi/templates/openapi/swagger.html
-
 # MapServer config (fonts, styles)
 COPY mapserver/fonts.txt /pygeoapi/fonts.txt
 COPY mapserver/styles/ /pygeoapi/styles/
 
-COPY docker-entrypoint.sh /docker-entrypoint.sh
-RUN chmod +x /docker-entrypoint.sh
+COPY docker_entrypoint.py /docker_entrypoint.py
 
 ENV USER_ID=150 \
     USER_NAME=apprunner
-
-RUN groupadd -g ${USER_ID} ${USER_NAME} && \
-    useradd --system --no-create-home -u ${USER_ID} -g ${USER_NAME} ${USER_NAME}
 
 EXPOSE 5000
 
@@ -100,4 +110,4 @@ ENV WSGI_WORKER_CLASS=gevent
 WORKDIR /pygeoapi
 USER ${USER_NAME}
 
-ENTRYPOINT ["/docker-entrypoint.sh"]
+ENTRYPOINT ["/venv/bin/python", "/docker_entrypoint.py"]
