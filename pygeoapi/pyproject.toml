@@ -2,15 +2,19 @@
 name = "kartverket-pygeoapi-overlay"
 version = "0.1.0"
 description = "Locked Python dependency overlay for the Kartverket pygeoapi image"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.13,<3.14"
 dependencies = [
   "certifi",
+  "Flask-Cors",
   "fsspec>=2026.6.0",
   "GeoAlchemy2",
   "geopandas",
-  "numpy<2",
+  "gunicorn<24",
+  # Debian 13's python3-gdal is built against numpy 2; numpy 1 would break the GDAL bindings.
+  "numpy>=2",
   "prometheus-flask-exporter",
   "psycopg2-binary",
+  "pygeoapi==0.24.0",
   "shapely",
   "SQLAlchemy",
 ]
@@ -25,7 +29,7 @@ dev = [
 ]
 
 [tool.ruff]
-target-version = "py312"
+target-version = "py313"
 line-length = 120
 
 [tool.ruff.format]
