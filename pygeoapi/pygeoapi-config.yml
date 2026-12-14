@@ -20,7 +20,6 @@ server:
   admin: false
   templates:
     path: /pygeoapi/custom_templates
-    static: /pygeoapi/pygeoapi/static
 
 logging:
   level: INFO

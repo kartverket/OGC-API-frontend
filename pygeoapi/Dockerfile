@@ -1,64 +1,87 @@
-FROM geopython/pygeoapi:0.24.0@sha256:a62895f2585ef1fcd1fc97ec35bf13177becc1334a622172a2c5c4d2145b8f0a AS dependencies
+# Builds MapServer and Python MapScript against the GDAL that is already in the base image,
+# so apt's python3-mapscript (and with it a second libgdal) is not needed.
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3@sha256:64250faf833c06d4b21afce4c27190039ba7ab58d70f0eebc87cf77d929c0b40 AS mapserver-build
+
+ARG MAPSERVER_VERSION=8.6.7
+
+# No libgdal-dev or libmapserver-dev here: they would pull in Ubuntu's own GDAL.
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      build-essential ca-certificates curl cmake ninja-build pkg-config swig python3-dev \
+      libproj-dev libcairo2-dev libfreetype-dev libfribidi-dev libharfbuzz-dev \
+      libprotobuf-c-dev protobuf-c-compiler libfcgi-dev libxml2-dev libgif-dev \
+      libjpeg-dev libpng-dev libpq-dev libgeos-dev librsvg2-dev \
+ && rm -rf /var/lib/apt/lists/*
+
+RUN mkdir /mapserver-src \
+ && curl -fsSL "https://github.com/MapServer/MapServer/archive/refs/tags/rel-$(echo ${MAPSERVER_VERSION} | tr . -).tar.gz" \
+    | tar xz -C /mapserver-src --strip-components=1
+
+RUN cmake -S /mapserver-src -B /mapserver-build -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_C_FLAGS="-D_GNU_SOURCE -include sys/param.h" \
+      -DCMAKE_CXX_FLAGS="-include sys/param.h" \
+      -DCMAKE_INSTALL_PREFIX=/opt/mapserver \
+      -DWITH_PYTHON=ON \
+      -DWITH_CLIENT_WMS=ON -DWITH_CLIENT_WFS=ON -DWITH_CURL=ON \
+      -DWITH_RSVG=ON \
+      -DWITH_KML=ON -DWITH_SOS=ON \
+ && cmake --build /mapserver-build \
+ && cmake --install /mapserver-build
+
+# Find the Python module and the apt packages (without libgdal) the new libraries need at runtime.
+RUN MS_PY=/mapserver-build/src/mapscript/python \
+ && test -f "${MS_PY}/mapscript.py" && ls "${MS_PY}"/_mapscript*.so \
+ && mkdir -p /opt/mapscript-py \
+ && cp "${MS_PY}"/mapscript.py "${MS_PY}"/_mapscript*.so /opt/mapscript-py/ \
+ && export LD_LIBRARY_PATH=/opt/mapserver/lib \
+ && for f in /opt/mapserver/lib/libmapserver.so* /opt/mapscript-py/_mapscript*.so; do ldd "$f"; done \
+    | awk '/=> \//{print $3}' | sort -u \
+    | while read -r lib; do dpkg-query -S "$(readlink -f "$lib")" 2>/dev/null; done \
+    | awk '!/^diversion/ {sub(/:.*/, "", $1); sub(/:amd64$/, "", $1); print $1}' | sort -u \
+    | grep -v '^libgdal' > /opt/runtime-packages.txt \
+ && cat /opt/runtime-packages.txt
+
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3@sha256:64250faf833c06d4b21afce4c27190039ba7ab58d70f0eebc87cf77d929c0b40
+ENV USER_ID=150 \
+    USER_NAME=apprunner
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /usr/local/bin/uv
 
-COPY pyproject.toml uv.lock /tmp/pygeoapi-dependencies/
+COPY --from=mapserver-build /opt/mapserver /opt/mapserver
+COPY --from=mapserver-build /opt/mapscript-py /opt/mapscript-py
+COPY --from=mapserver-build /opt/runtime-packages.txt /tmp/runtime-packages.txt
 
-WORKDIR /tmp/pygeoapi-dependencies
-RUN uv export --locked --no-emit-project --format requirements-txt > requirements.txt && \
-    uv pip install --python /venv/bin/python3 --no-deps --require-hashes -r requirements.txt
-
-# --- Dependency CVE/CA fixes (TEMPORARY: revisit on new pygeoapi version, e.g. 0.24.1+) ---
-#   fsspec     - uninstalled entirely: CVE-2026-104851, no patched release yet.
-#   aiohttp    - upgraded: CVE-2026-111066 (multipart FD exhaustion).
-#   botocore   - upgraded: vendors its own cacert.pem, and the version pulled in by pygeoapi's
-#                requirements-docker.txt (botocore>1.42) still ships eMudhra's distrusted
-#                "emSign ECC Root CA - G3" / "AAA Certificate Services" roots.
-#   filelock   - upgraded: CVE-2026-112940, fixed in filelock 4.x.
-#   pip/setuptools/wheel - uninstalled entirely: pip is a build-time tool only and the running
-#                image never invokes it, so rather than patching it in place (CVE-2026-8643,
-#                same eMudhra roots in its vendored certifi) we strip it from /venv so it can't
-#                be flagged at all.
-RUN /venv/bin/python -m pip uninstall -y fsspec \
- && /venv/bin/python -m pip install --upgrade "aiohttp>=3.14.4" "botocore>=1.43.121" "filelock>=4.2.6" \
- && /venv/bin/python -m pip uninstall -y pip setuptools wheel
-
-FROM geopython/pygeoapi:0.24.0@sha256:a62895f2585ef1fcd1fc97ec35bf13177becc1334a622172a2c5c4d2145b8f0a
-
-# --- OS package CVE/CA fixes (TEMPORARY: revisit on new pygeoapi version, e.g. 0.24.1+) ---
-#   openssl/libssl3t64 - upgraded: CVE-2026-84782.
-#   libnss3    - upgraded: its compiled-in trust module (libnssckbi.so) still ships eMudhra's
-#                distrusted "emSign ECC Root CA - G3" / "AAA Certificate Services" roots on the
-#                base image's version; Ubuntu's 2026-10-21 security update drops both.
-#   libbrotli1 - upgraded: CVE-2026-111497, fixed in Ubuntu's 1.1.0-2ubuntu0.1.
-#   python3-pip / python3-pip-whl - purged: pip is a build-time tool only, installed system-wide
-#                by the base image via apt. python3-pip-whl is a separate Debian/Ubuntu package
-#                (pulled in by python3-venv) shipping just the ensurepip bootstrap wheel, at
-#                /usr/share/python-wheels/pip-*.whl - independent of /venv's pip and python3-pip.
 RUN apt-get update \
- && apt-get install -y --no-install-recommends --only-upgrade openssl libssl3t64 libnss3 libbrotli1 \
- && apt-get purge -y python3-pip python3-pip-whl \
- && rm -rf /var/lib/apt/lists/*
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      ca-certificates fonts-dejavu-core python3-gevent tzdata $(cat /tmp/runtime-packages.txt) \
+ && rm -rf /var/lib/apt/lists/* /tmp/runtime-packages.txt \
+ && echo /opt/mapserver/lib > /etc/ld.so.conf.d/mapserver.conf \
+ && ldconfig
 
-# TEMPORARY: deselect eMudhra's distrusted "emSign ECC Root CA - G3" from the OS trust store.
-# Debian/Ubuntu's ca-certificates package still ships the Mozilla source cert even though it's
-# no longer trusted upstream; `!`-prefixing it in ca-certificates.conf and regenerating is the
-# distro-native way to mark it disabled instead of trusted.
-RUN sed -i 's#^mozilla/emSign_ECC_Root_CA_-_G3.crt#!mozilla/emSign_ECC_Root_CA_-_G3.crt#' /etc/ca-certificates.conf \
- && update-ca-certificates
+RUN groupadd -g ${USER_ID} ${USER_NAME} \
+ && useradd --system --no-create-home -u ${USER_ID} -g ${USER_NAME} ${USER_NAME}
 
-# `COPY` merges into an existing destination directory rather than replacing it, and this
-# stage's base image already ships its own /venv (including pip-24.0). Clear it first so the
-# copy below is a full replacement, not a merge that resurrects files removed in `dependencies`.
-RUN rm -rf /venv
-COPY --from=dependencies /venv /venv
+COPY pyproject.toml uv.lock /tmp/pygeoapi-dependencies/
+WORKDIR /tmp/pygeoapi-dependencies
 
-# TEMPORARY: the system (apt-installed) python3-certifi package is stuck at 2023.11.17 on Ubuntu
-# Noble with no newer release upstream, and still bundles eMudhra's distrusted roots. Purging it
-# risks breaking other apt packages (e.g. python3-requests, used via this image's
-# --system-site-packages venv) that depend on it, so instead overwrite its CA bundle with the
-# one from our own venv's certifi, which is already pinned to a clean release.
-RUN cp /venv/lib/python3.12/site-packages/certifi/cacert.pem /usr/lib/python3/dist-packages/certifi/cacert.pem
+# --system-site-packages keeps the base image's osgeo (GDAL bindings) and python3-gevent visible in the venv.
+RUN uv venv /venv --python /usr/bin/python3 --system-site-packages \
+ && uv export --locked --no-emit-project --format requirements-txt > requirements.txt \
+ && uv pip install --python /venv/bin/python --no-deps --require-hashes -r requirements.txt \
+ && uv pip uninstall --python /venv/bin/python fsspec
+
+# Disable Swagger UI syntax highlighting, which crashes on large GeoJSON responses.
+RUN SWAGGER=$(echo /venv/lib/python3*/site-packages/pygeoapi/templates/openapi/swagger.html) \
+ && sed -i "s/deepLinking: true,/deepLinking: true,\n        syntaxHighlight: false,/" "$SWAGGER" \
+ && grep -q "syntaxHighlight: false" "$SWAGGER"
+
+# Make the self-built mapscript importable from the venv.
+RUN echo /opt/mapscript-py > $(echo /venv/lib/python3*/site-packages)/mapscript.pth
+
+ENV TZ=Europe/Oslo \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8
 
 # Custom Python scripts
 COPY distinct_values.py /pygeoapi/distinct_values.py
@@ -67,14 +90,16 @@ COPY schema_provider.py /pygeoapi/schema_provider.py
 COPY formatter_jsonfg.py /pygeoapi/formatter_jsonfg.py
 
 # Custom entrypoint and gunicorn config
-COPY entrypoint.py /pygeoapi/pygeoapi/entrypoint_dnd.py
+COPY entrypoint.py /pygeoapi/entrypoint_dnd.py
 COPY gunicorn_conf.py /pygeoapi/gunicorn_conf_dnd.py
 
 # pygeoapi configuration
 COPY pygeoapi-config.yml /pygeoapi/pygeoapi-config.yml
 COPY schemas/ /pygeoapi/schemas/
-COPY resources/definitions/tiles/EPSG3575Quad.json /pygeoapi/pygeoapi/resources/definitions/tiles/EPSG3575Quad.json
-COPY resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json /pygeoapi/pygeoapi/resources/definitions/tiles/EuropeanETRS89_LAEAQuad.json
+COPY resources/definitions/tiles/ /tmp/tiles/
+RUN cp /tmp/tiles/EPSG3575Quad.json /tmp/tiles/EuropeanETRS89_LAEAQuad.json \
+      $(echo /venv/lib/python3*/site-packages/pygeoapi/resources/definitions/tiles/) \
+ && rm -rf /tmp/tiles
 COPY resources/definitions/styles/ /pygeoapi/resources/definitions/styles/
 
 # Collection and frontpage preview assets used by frontend via /assets/...
@@ -87,39 +112,26 @@ COPY processes/ /pygeoapi/processes/
 # Custom templates
 COPY templates/ /pygeoapi/custom_templates/
 
-# Disable Swagger UI syntax highlighting, which crashes on large GeoJSON responses.
-# Patches pygeoapi's built-in template; the grep fails the build if the sed no longer matches.
-RUN sed -i "s/deepLinking: true,/deepLinking: true,\n        syntaxHighlight: false,/" \
-      /pygeoapi/pygeoapi/templates/openapi/swagger.html \
- && grep -q "syntaxHighlight: false" /pygeoapi/pygeoapi/templates/openapi/swagger.html
-
 # MapServer config (fonts, styles)
 COPY mapserver/fonts.txt /pygeoapi/fonts.txt
 COPY mapserver/styles/ /pygeoapi/styles/
 
-COPY docker-entrypoint.sh /docker-entrypoint.sh
-RUN chmod +x /docker-entrypoint.sh
-
-ENV USER_ID=150 \
-    USER_NAME=apprunner \
-    TZ=Europe/Oslo
-
-RUN groupadd -g ${USER_ID} ${USER_NAME} && \
-    useradd --system --no-create-home -u ${USER_ID} -g ${USER_NAME} ${USER_NAME}
+COPY --chmod=755 docker-entrypoint.sh /docker-entrypoint.sh
 
 EXPOSE 5000
 
 ENV CONTAINER_PORT=5000
 ENV PYTHONPATH="/pygeoapi"
-ENV WSGI_APP=pygeoapi.entrypoint_dnd:app
+ENV WSGI_APP=entrypoint_dnd:app
 ENV GUNICORN_CMD_ARGS="--config /pygeoapi/gunicorn_conf_dnd.py"
 ENV PROMETHEUS_MULTIPROC_DIR=/tmp
 ENV PYGEOAPI_CONFIG=/pygeoapi/pygeoapi-config.yml
 ENV PYGEOAPI_OPENAPI=/tmp/openapi.yml
-# Kubernetes manages horizontal scaling. Consider more workers if pod upscaling is considered too slow.
+ENV PYGEOAPI_ASYNCAPI=/tmp/asyncapi.yml
 ENV WSGI_WORKERS=1
 ENV WSGI_WORKER_CLASS=gevent
 
+WORKDIR /pygeoapi
 USER ${USER_NAME}
 
 ENTRYPOINT ["/docker-entrypoint.sh"]
