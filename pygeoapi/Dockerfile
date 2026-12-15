@@ -1,4 +1,4 @@
-FROM geopython/pygeoapi:0.24.0@sha256:a62895f2585ef1fcd1fc97ec35bf13177becc1334a622172a2c5c4d2145b8f0a AS dependencies
+FROM geopython/pygeoapi:0.25.0@sha256:b90cbdab5cbdd3080f3e170e5b6d9193e2b213d659bb7ced85a18877b0ee8d1e AS dependencies
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /usr/local/bin/uv
 
@@ -23,7 +23,7 @@ RUN /venv/bin/python -m pip uninstall -y fsspec \
  && /venv/bin/python -m pip install --upgrade "aiohttp>=3.14.4" "botocore>=1.43.121" "filelock>=4.2.6" \
  && /venv/bin/python -m pip uninstall -y pip setuptools wheel
 
-FROM geopython/pygeoapi:0.24.0@sha256:a62895f2585ef1fcd1fc97ec35bf13177becc1334a622172a2c5c4d2145b8f0a
+FROM geopython/pygeoapi:0.25.0@sha256:b90cbdab5cbdd3080f3e170e5b6d9193e2b213d659bb7ced85a18877b0ee8d1e
 
 # --- OS package CVE/CA fixes (TEMPORARY: revisit on new pygeoapi version, e.g. 0.24.1+) ---
 #   openssl/libssl3t64 - upgraded: CVE-2026-84782.
