@@ -24,8 +24,6 @@ updates:
       - "/pygeoapi"
       - "/dev/postgis"
       - "/martin"
-    registries:
-      - dhi
     schedule:
       interval: "daily"
 
