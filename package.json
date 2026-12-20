@@ -37,7 +37,7 @@
     "@biomejs/biome": "2.6.10",
     "@digdir/designsystemet": "^1.25.0",
     "@svgr/webpack": "^8.1.0",
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "lefthook": "^2.3.2"
   },
   "overrides": {
