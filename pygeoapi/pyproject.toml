@@ -10,7 +10,6 @@ dependencies = [
   "GeoAlchemy2",
   "geopandas",
   "gunicorn<24",
-  # The base image's GDAL Python bindings (osgeo) are built against numpy 2; numpy 1 would break them.
   "numpy>=2",
   "prometheus-flask-exporter",
   "psycopg2-binary",
