@@ -5,13 +5,6 @@
 
 version: 2
 
-registries:
-  dhi:
-    type: docker-registry
-    url: dhi.io
-    username: ${{ secrets.DOCKERHUB_USERNAME }}
-    password: ${{ secrets.DOCKERHUB_TOKEN }}
-
 updates:
   - package-ecosystem: "github-actions"
     directory: ".github/workflows"
